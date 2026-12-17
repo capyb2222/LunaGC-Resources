@@ -100,7 +100,7 @@ function action_EVENT_SELECT_OPTION_2005(context, evt)
 		return -1
 	end
 	
-	if 0 ~= ScriptLib.SetGroupGadgetStateByConfigId(context, 233884002, 2001, GadgetState.GearStart) then
+	if 0 ~= ScriptLib.SetGroupGadgetStateByConfigId(context, 233884002, 2001, GadgetState.GearStop) then
 		ScriptLib.PrintContextLog(context, "@@ LUA_WARNING : set_gadget_state_by_GroupId_ConfigId")
 		return -1
 	end
@@ -150,7 +150,7 @@ function action_EVENT_SELECT_OPTION_2006(context, evt)
 		return -1
 	end
 	
-	if 0 ~= ScriptLib.SetGroupGadgetStateByConfigId(context, 233884002, 2001, GadgetState.GearStart) then
+	if 0 ~= ScriptLib.SetGroupGadgetStateByConfigId(context, 233884002, 2001, GadgetState.GearStop) then
 		return -1
 	end
 	

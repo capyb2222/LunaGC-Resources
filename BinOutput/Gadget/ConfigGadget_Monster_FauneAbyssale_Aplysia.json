@@ -1,28 +1,5 @@
 {
   "FauneAbyssale_Aplysia_Larva_Bubble": {
-    "$type": "ConfigGadget",
-    "common": {
-      "effectAttachShape": {
-        "$type": "ConfigEffectAttachBox",
-        "scaleX": 0.5,
-        "scaleY": 0.5,
-        "scaleZ": 0.5
-      }
-    },
-    "combat": {
-      "property": {
-        "useCreatorProperty": true,
-        "isInvincible": true,
-        "isGhostToEnemy": true,
-        "canTriggerBullet": false
-      },
-      "combatLock": {
-        "lockShape": "CircleLockEnemy",
-        "denyLockOn": true,
-        "lockType": "Default"
-      }
-    },
-    "combatTemplate": "",
     "abilities": [
       {
         "abilityID": "",
@@ -35,26 +12,33 @@
         "abilityOverride": ""
       }
     ],
-    "timer": {
-      "lifeTime": 5.0
-    },
-    "move": {
-      "$type": "ConfigItanoCircusBulletMove",
-      "speed": 8.600000381469727,
-      "minSpeed": 6.0,
-      "anglerVelocity": 40.0,
-      "accelerationTime": 0.0,
-      "AFNAKLCPGNF": {
-        "$type": "OPELMCADDMP"
+    "combat": {
+      "combatLock": {
+        "denyLockOn": true,
+        "lockShape": "CircleLockEnemy",
+        "lockType": "Default"
       },
-      "guidanceMinAnglerVelocity": 40.0,
-      "guidanceDuration": 0.8999999761581421
+      "property": {
+        "canTriggerBullet": false,
+        "isGhostToEnemy": true,
+        "isInvincible": true,
+        "useCreatorProperty": true
+      }
+    },
+    "combatTemplate": "",
+    "common": {
+      "effectAttachShape": {
+        "$type": "ConfigEffectAttachBox",
+        "scaleX": 0.5,
+        "scaleY": 0.5,
+        "scaleZ": 0.5
+      }
     },
     "gadget": {
       "$type": "ConfigBulletPattern",
       "collision": {
-        "target": "Enemy",
-        "ignoreWater": true
+        "ignoreWater": true,
+        "targetType": "Enemy"
       },
       "triggerActions": [
         {
@@ -68,10 +52,45 @@
           "abilityName": "FauneAbyssale_Aplysia_Larva_BubbleBullet_LifeTimeOverVFX"
         }
       ]
+    },
+    "move": {
+      "$type": "ConfigItanoCircusBulletMove",
+      "accelerationTime": 0.0,
+      "anglerVelocity": 40.0,
+      "guidanceDuration": 0.9,
+      "guidanceMinAnglerVelocity": 40.0,
+      "minSpeed": 6.0,
+      "speed": 8.6,
+      "updateAngle": {
+        "$type": "ConfigBulletMoveAngleByVelocity"
+      }
+    },
+    "timer": {
+      "lifeTime": 5.0
     }
   },
   "FauneAbyssale_Aplysia_Larva_Frolic_Bubble": {
-    "$type": "ConfigGadget",
+    "abilities": [
+      {
+        "abilityID": "",
+        "abilityName": "FauneAbyssale_Aplysia_Larva_FrolicBubble",
+        "abilityOverride": ""
+      }
+    ],
+    "combat": {
+      "combatLock": {
+        "denyLockOn": true,
+        "lockShape": "CircleLockEnemy",
+        "lockType": "Default"
+      },
+      "property": {
+        "canTriggerBullet": false,
+        "isGhostToEnemy": true,
+        "isInvincible": true,
+        "useCreatorProperty": true
+      }
+    },
+    "combatTemplate": "",
     "common": {
       "effectAttachShape": {
         "$type": "ConfigEffectAttachBox",
@@ -80,50 +99,16 @@
         "scaleZ": 0.5
       }
     },
-    "combat": {
-      "property": {
-        "useCreatorProperty": true,
-        "isInvincible": true,
-        "isGhostToEnemy": true,
-        "canTriggerBullet": false
-      },
-      "combatLock": {
-        "lockShape": "CircleLockEnemy",
-        "denyLockOn": true,
-        "lockType": "Default"
-      }
-    },
-    "combatTemplate": "",
-    "abilities": [
-      {
-        "abilityID": "",
-        "abilityName": "FauneAbyssale_Aplysia_Larva_FrolicBubble",
-        "abilityOverride": ""
-      }
-    ],
-    "timer": {
-      "lifeTime": 5.0
-    },
-    "move": {
-      "$type": "ConfigItanoCircusBulletMove",
-      "speed": 9.0,
-      "minSpeed": 6.0,
-      "anglerVelocity": 2.0,
-      "accelerationTime": 0.0,
-      "AFNAKLCPGNF": {
-        "$type": "OPELMCADDMP"
-      },
-      "guidanceMinAnglerVelocity": 2.0,
-      "guidanceDuration": 0.699999988079071
-    },
     "gadget": {
       "$type": "ConfigBulletPattern",
-      "collision": {
-        "target": "AllExceptSelf",
-        "ignoreWater": true,
-        "bornWithTriggerEnabled": false
-      },
       "colliderCheckOnInit": false,
+      "collision": {
+        "bornWithTriggerEnabled": false,
+        "ignoreWater": true,
+        "targetType": "AllExceptSelf"
+      },
+      "enableCollisionDelay": 0.222,
+      "resetLastPosOnDelayEnd": true,
       "triggerActions": [
         {
           "$type": "ConfigGadgetTriggerAbility",
@@ -135,35 +120,25 @@
           "$type": "ConfigGadgetTriggerAbility",
           "abilityName": "FauneAbyssale_Aplysia_Larva_FrolicBubble"
         }
-      ],
-      "enableCollisionDelay": 0.22200000286102295,
-      "resetLastPosOnDelayEnd": true
+      ]
+    },
+    "move": {
+      "$type": "ConfigItanoCircusBulletMove",
+      "accelerationTime": 0.0,
+      "anglerVelocity": 2.0,
+      "guidanceDuration": 0.7,
+      "guidanceMinAnglerVelocity": 2.0,
+      "minSpeed": 6.0,
+      "speed": 9.0,
+      "updateAngle": {
+        "$type": "ConfigBulletMoveAngleByVelocity"
+      }
+    },
+    "timer": {
+      "lifeTime": 5.0
     }
   },
   "FauneAbyssale_Aplysia_Mature_IceBullet": {
-    "$type": "ConfigGadget",
-    "common": {
-      "effectAttachShape": {
-        "$type": "ConfigEffectAttachBox",
-        "scaleX": 0.5,
-        "scaleY": 0.5,
-        "scaleZ": 0.5
-      }
-    },
-    "combat": {
-      "property": {
-        "useCreatorProperty": true,
-        "isInvincible": true,
-        "isGhostToEnemy": true,
-        "canTriggerBullet": false
-      },
-      "combatLock": {
-        "lockShape": "CircleLockEnemy",
-        "denyLockOn": true,
-        "lockType": "Default"
-      }
-    },
-    "combatTemplate": "",
     "abilities": [
       {
         "abilityID": "",
@@ -176,26 +151,32 @@
         "abilityOverride": ""
       }
     ],
-    "timer": {
-      "lifeTime": 3.0
-    },
-    "move": {
-      "$type": "ConfigItanoCircusBulletMove",
-      "speed": 11.0,
-      "minSpeed": 3.0,
-      "anglerVelocity": 81.0,
-      "acceleration": 2.0,
-      "accelerationTime": 0.5,
-      "AFNAKLCPGNF": {
-        "$type": "OPELMCADDMP"
+    "combat": {
+      "combatLock": {
+        "denyLockOn": true,
+        "lockShape": "CircleLockEnemy",
+        "lockType": "Default"
       },
-      "guidanceMinAnglerVelocity": 81.0,
-      "guidanceDuration": 1.0
+      "property": {
+        "canTriggerBullet": false,
+        "isGhostToEnemy": true,
+        "isInvincible": true,
+        "useCreatorProperty": true
+      }
+    },
+    "combatTemplate": "",
+    "common": {
+      "effectAttachShape": {
+        "$type": "ConfigEffectAttachBox",
+        "scaleX": 0.5,
+        "scaleY": 0.5,
+        "scaleZ": 0.5
+      }
     },
     "gadget": {
       "$type": "ConfigBulletPattern",
       "collision": {
-        "target": "Enemy"
+        "targetType": "Enemy"
       },
       "triggerActions": [
         {
@@ -209,32 +190,25 @@
           "abilityName": "FauneAbyssale_Aplysia_Mature_IceBullet_LifeTimeOverVFX"
         }
       ]
+    },
+    "move": {
+      "$type": "ConfigItanoCircusBulletMove",
+      "acceleration": 2.0,
+      "accelerationTime": 0.5,
+      "anglerVelocity": 81.0,
+      "guidanceDuration": 1.0,
+      "guidanceMinAnglerVelocity": 81.0,
+      "minSpeed": 3.0,
+      "speed": 11.0,
+      "updateAngle": {
+        "$type": "ConfigBulletMoveAngleByVelocity"
+      }
+    },
+    "timer": {
+      "lifeTime": 3.0
     }
   },
   "FauneAbyssale_Aplysia_Mature_WaterBullet": {
-    "$type": "ConfigGadget",
-    "common": {
-      "effectAttachShape": {
-        "$type": "ConfigEffectAttachBox",
-        "scaleX": 0.5,
-        "scaleY": 0.5,
-        "scaleZ": 0.5
-      }
-    },
-    "combat": {
-      "property": {
-        "useCreatorProperty": true,
-        "isInvincible": true,
-        "isGhostToEnemy": true,
-        "canTriggerBullet": false
-      },
-      "combatLock": {
-        "lockShape": "CircleLockEnemy",
-        "denyLockOn": true,
-        "lockType": "Default"
-      }
-    },
-    "combatTemplate": "",
     "abilities": [
       {
         "abilityID": "",
@@ -247,27 +221,33 @@
         "abilityOverride": ""
       }
     ],
-    "timer": {
-      "lifeTime": 5.0
-    },
-    "move": {
-      "$type": "ConfigItanoCircusBulletMove",
-      "speed": 8.0,
-      "minSpeed": 3.0,
-      "anglerVelocity": 80.0,
-      "acceleration": 2.0,
-      "accelerationTime": 0.5,
-      "AFNAKLCPGNF": {
-        "$type": "OPELMCADDMP"
+    "combat": {
+      "combatLock": {
+        "denyLockOn": true,
+        "lockShape": "CircleLockEnemy",
+        "lockType": "Default"
       },
-      "guidanceMinAnglerVelocity": 80.0,
-      "guidanceDuration": 0.30000001192092896
+      "property": {
+        "canTriggerBullet": false,
+        "isGhostToEnemy": true,
+        "isInvincible": true,
+        "useCreatorProperty": true
+      }
+    },
+    "combatTemplate": "",
+    "common": {
+      "effectAttachShape": {
+        "$type": "ConfigEffectAttachBox",
+        "scaleX": 0.5,
+        "scaleY": 0.5,
+        "scaleZ": 0.5
+      }
     },
     "gadget": {
       "$type": "ConfigBulletPattern",
       "collision": {
-        "target": "Enemy",
-        "ignoreWater": true
+        "ignoreWater": true,
+        "targetType": "Enemy"
       },
       "triggerActions": [
         {
@@ -281,24 +261,25 @@
           "abilityName": "FauneAbyssale_Aplysia_Mature_WaterBullet_LifeTimeOverVFX"
         }
       ]
+    },
+    "move": {
+      "$type": "ConfigItanoCircusBulletMove",
+      "acceleration": 2.0,
+      "accelerationTime": 0.5,
+      "anglerVelocity": 80.0,
+      "guidanceDuration": 0.3,
+      "guidanceMinAnglerVelocity": 80.0,
+      "minSpeed": 3.0,
+      "speed": 8.0,
+      "updateAngle": {
+        "$type": "ConfigBulletMoveAngleByVelocity"
+      }
+    },
+    "timer": {
+      "lifeTime": 5.0
     }
   },
   "FauneAbyssale_Aplysia_Mature_IcedJellyBlast_Dummy": {
-    "$type": "ConfigGadget",
-    "combat": {
-      "property": {
-        "useCreatorProperty": true,
-        "isInvincible": true,
-        "isGhostToEnemy": true,
-        "canTriggerBullet": false
-      },
-      "combatLock": {
-        "lockShape": "CircleLockEnemy",
-        "denyLockOn": true,
-        "lockType": "Default"
-      }
-    },
-    "combatTemplate": "",
     "abilities": [
       {
         "abilityID": "",
@@ -306,17 +287,38 @@
         "abilityOverride": ""
       }
     ],
+    "combat": {
+      "combatLock": {
+        "denyLockOn": true,
+        "lockShape": "CircleLockEnemy",
+        "lockType": "Default"
+      },
+      "property": {
+        "canTriggerBullet": false,
+        "isGhostToEnemy": true,
+        "isInvincible": true,
+        "useCreatorProperty": true
+      }
+    },
+    "combatTemplate": "",
     "timer": {
       "lifeTime": 1.0
     }
   },
   "FauneAbyssale_Aplysia_Mature_Jelly": {
-    "$type": "ConfigGadget",
+    "billboard": {
+      "$type": "ConfigCombatBillboard",
+      "attachPoint": "BillboardAttach",
+      "enableSelfAdapt": true,
+      "forceShowDistance": 24.0,
+      "offsetType": "Character",
+      "radiusOffset": 0.5,
+      "shieldBarOnly": true,
+      "showDistance": 32.0,
+      "showHPBar": true,
+      "FOFKFKBCKFG": "UI_TopBarV2_EliteIcon"
+    },
     "combat": {
-      "property": {
-        "useCreatorProperty": true,
-        "isLockHP": true
-      },
       "beHit": {
         "hitBloodEffect": "",
         "muteAllHitEffect": true,
@@ -325,29 +327,25 @@
       "combatLock": {
         "lockShape": "CircleLockEnemy",
         "lockType": "Boss_Lv5"
+      },
+      "property": {
+        "isLockHP": true,
+        "useCreatorProperty": true
       }
     },
     "combatTemplate": "",
-    "timer": {
-      "lifeInfinite": true
-    },
     "move": {
       "$type": "ConfigFollowMove",
-      "target": "TargetEntity",
       "attachPoint": "JellyGadget",
       "followRotation": true,
-      "AJEPBJKCGIB": ""
+      "target": "TargetEntity",
+      "DDPKNIPDJNN": "",
+      "IOFFNMOJDHG": "",
+      "JIENMLDJABK": "",
+      "KIDPECEBECK": ""
     },
-    "billboard": {
-      "$type": "HODFBPFPGEF",
-      "attachPoint": "BillboardAttach",
-      "offsetType": "Character",
-      "radiusOffset": 0.5,
-      "enableSelfAdapt": true,
-      "showDistance": 32.0,
-      "showHPBar": true,
-      "forceShowDistance": 24.0,
-      "shieldBarOnly": true
+    "timer": {
+      "lifeInfinite": true
     }
   }
 }

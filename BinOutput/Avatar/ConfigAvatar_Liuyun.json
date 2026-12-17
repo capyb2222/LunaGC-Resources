@@ -1,125 +1,4 @@
 {
-  "common": {
-    "effectAttachShape": {
-      "$type": "FJNPJANPGGC",
-      "mesh": "EffectMesh"
-    },
-    "mass": 10.0,
-    "height": 1.8447999954223633,
-    "modelHeight": 1.8140000104904175,
-    "affectedByWorld": true,
-    "checkInSurface": true
-  },
-  "headControl": {
-    "$type": "KPIPDEBDPIH",
-    "useHeadControl": true,
-    "animStates": [
-      "NormalStandby",
-      "NormalMove/WalkToRun",
-      "NormalMove/Walk",
-      "NormalMove/RunToWalk",
-      "NormalMove/Run",
-      "NormalMove/RunToIdle",
-      "NormalMove/WalkToIdle",
-      "NormalMove/RunningTurn",
-      "NormalMove/SprintToRun",
-      "NormalMove/SprintToIdle",
-      "Sprint",
-      "Climb/ClimbIdle",
-      "Ladder/LadderIdle",
-      "Swim/SwimIdle",
-      "NormalStandbyWeapon",
-      "NormalMoveWeapon/WalkToRunWeapon",
-      "NormalMoveWeapon/WalkWeapon",
-      "NormalMoveWeapon/RunToWalkWeapon",
-      "NormalMoveWeapon/RunWeapon",
-      "NormalMoveWeapon/RunToIdleWeapon",
-      "NormalMoveWeapon/WalkToIdleWeapon",
-      "NormalMoveWeapon/RunningTurnWeapon"
-    ]
-  },
-  "specialPoint": {
-    "elementAbsorb": "PRIVATE_Pendant",
-    "elementPendant": "PRIVATE_Pendant",
-    "elementDrop": "RootNode",
-    "bulletAim": "RootNode"
-  },
-  "combat": {
-    "property": {
-      "endureType": "Avatar_Catalyst",
-      "weight": 75.0
-    },
-    "beHit": {
-      "hitBloodEffect": ""
-    },
-    "combatLock": {
-      "lockShape": "CircleLockEnemyClose",
-      "lockWeightYaxisParam": 0.20000000298023224,
-      "lockWeightYaxisThreshold": 2.0,
-      "lockType": "Avatar&Monster_Lv4"
-    },
-    "die": {
-      "hasAnimatorDie": true,
-      "dieEndTime": 1.5,
-      "dieForceDisappearTime": 2.5,
-      "dieDisappearEffect": "Eff_Death_Avatar_Common",
-      "dieShaderData": "AvatarDie",
-      "useRagDoll": true,
-      "ragDollDieEndTimeDelay": 0.4000000059604645
-    }
-  },
-  "equipController": {
-    "sheathPoint": "WeaponBackPut",
-    "dissolveSheathFadeDelay": 0.07500000298023224,
-    "dissolveSheathFadeTime": 2.0,
-    "dissolveTakeFadeTime": 0.4000000059604645,
-    "triggerToStates": [
-      {
-        "trigger": "Close",
-        "floatID": "PlaySpeed",
-        "floatValue": 0.5
-      },
-      {
-        "trigger": "Open",
-        "states": ["NormalStandbyWeapon", "BeHit", "BeHitAir", "Die"],
-        "floatID": "PlaySpeed",
-        "floatValue": 1.0
-      },
-      {
-        "trigger": "Close",
-        "states": ["NormalMoveWeaponPutaway/StandbyPutaway"],
-        "floatID": "PlaySpeed",
-        "floatValue": 1.0
-      },
-      {
-        "trigger": "PlayDone",
-        "states": ["NormalMoveWeaponOver/StandbyPutawayOver"],
-        "floatID": "PlaySpeed",
-        "floatValue": 0.5
-      },
-      {
-        "trigger": "Attack",
-        "playTime": 1.2000000476837158,
-        "states": [
-          "Attack01/Attack01",
-          "Attack02/Attack02",
-          "Attack03/Attack03",
-          "Attack04/Attack04",
-          "ExtraAttack_BS/ExtraAttack_BS",
-          "ExtraAttack/ExtraAttack",
-          "ExtraAttack_AS/ExtraAttack_AS",
-          "FallingAnthem_AS_2/FallingAnthem_AS_2"
-        ],
-        "floatID": "PlaySpeed",
-        "floatValue": 2.0
-      }
-    ],
-    "attachPoints": {
-      "equip01": "WeaponR",
-      "equip02": "WeaponL",
-      "equip03": "WeaponL"
-    }
-  },
   "abilities": [
     {
       "abilityID": "Avatar_Liuyun_ExtraAttack",
@@ -177,17 +56,876 @@
       "abilityOverride": ""
     }
   ],
+  "audio": {
+    "animAudio": {
+      "onTransitionIn": [
+        {
+          "audioEvent": {
+            "text": "Play_Sfx_Char_Liuyun_Catalyst_ExtraFallingAttack_Loop_LP"
+          },
+          "currentStateName": "Liuyun_ExtraFallingAttack_Loop",
+          "otherStateNames": [
+            "Liuyun_ExtraFallingAttack_Loop"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_slipWall"
+          },
+          "currentStateName": "SlipFaceWall"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_slipWall"
+          },
+          "currentStateName": "SlipBackWall"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land"
+          },
+          "currentStateName": "NormalDie",
+          "otherStateNames": [
+            "FallOnGround"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_foley_cloth_middle"
+          },
+          "currentStateName": "CrouchIdle"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_swim_dash"
+          },
+          "currentStateName": "SwimDash"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_swim_dive"
+          },
+          "currentStateName": "SwimJumpToWater"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_fly"
+          },
+          "currentStateName": "Standby"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_dive_dash_lp"
+          },
+          "currentStateName": "DiveDash",
+          "otherStateNames": [
+            "DiveDashBS"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_dive_stream_lp"
+          },
+          "currentStateName": "DiveStream"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_dive_out_dashFLoop"
+          },
+          "currentStateName": "Dive_Out_DashFLoop"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_dive_moveF_A"
+          },
+          "currentStateName": "DiveMoveF_A"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_vfx_Avatar_Diving_Channel_LP"
+          },
+          "currentStateName": "DiveChannel_Loop"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_Sfx_Char_ActivitySkill_CustomSkill01"
+          },
+          "currentStateName": "ActivitySkill_CustomSkill01",
+          "otherStateNames": [
+            "ActivitySkill_CustomSkill01"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_Sfx_Char_ActivitySkill_CommonMove_LP"
+          },
+          "currentStateName": "ActivitySkill_CommonMove",
+          "otherStateNames": [
+            "ActivitySkill_CommonMove"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_Sfx_Char_ActivitySkill_MagnetRush_Ground_Move_LP"
+          },
+          "currentStateName": "ActivitySkill_MagnetRush_Ground_Move",
+          "otherStateNames": [
+            "ActivitySkill_MagnetRush_Ground_Move"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_Sfx_Char_ActivitySkill_MagnetRush_Fly_Move_LP"
+          },
+          "currentStateName": "ActivitySkill_MagnetRush_Fly_Move",
+          "otherStateNames": [
+            "ActivitySkill_MagnetRush_Fly_Move"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_Sfx_Vehicle_Natsaurus_Shamansaurus_DropDown_LP"
+          },
+          "currentStateName": "ActivitySkill_MagnetRush_DropDown"
+        }
+      ],
+      "onTransitionOut": [
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
+          },
+          "currentStateName": "Attack01",
+          "otherStateNames": [
+            "Attack02"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
+          },
+          "currentStateName": "Attack02",
+          "otherStateNames": [
+            "Attack03"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
+          },
+          "currentStateName": "Attack03",
+          "otherStateNames": [
+            "Attack04"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
+          },
+          "currentStateName": "Attack04"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_ExtraAttack"
+          },
+          "currentStateName": "ExtraAttack",
+          "otherStateNames": [
+            "ExtraAttack_AS"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_ExtraAttack_AS"
+          },
+          "currentStateName": "ExtraAttack_AS"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_ExtraFallingAttack_Loop_LP"
+          },
+          "currentStateName": "Liuyun_ExtraFallingAttack_Loop",
+          "otherStateNames": [
+            "Liuyun_ExtraFallingAttack_Loop"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_StandbyShow_01"
+          },
+          "currentStateName": "StandbyShow_01"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_Liuyun_Catalyst_StandbyShow_02"
+          },
+          "currentStateName": "StandbyShow_02"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_weapon_1HSword_lady_putAwayStandby"
+          },
+          "currentStateName": "StandbyPutaway"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_weapon_1HSword_lady_putAwayStandby"
+          },
+          "currentStateName": "WalkPutaway"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_weapon_1HSword_lady_putAwayStandby"
+          },
+          "currentStateName": "RunPutaway"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_swim_drop"
+          },
+          "currentStateName": "SwimJumpDrop"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_swim_drop"
+          },
+          "currentStateName": "SwimJump",
+          "otherStateNames": [
+            "SwimJumpDrop"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "Fly",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "FlyStart",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "DropDownLit",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "DropDown",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "WalkDropDownLit",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "Jump",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "JumpForWalk",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "JumpForRun",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "JumpForSprint",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "JumpWeapon",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "JumpForWalkWeapon",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "JumpForRunWeapon",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "DropDownWeapon",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_land_climb"
+          },
+          "currentStateName": "DropDownLitWeapon",
+          "otherStateNames": [
+            "ClimbIdle",
+            "ClimbMove0",
+            "ClimbMove1",
+            "ClimbJump"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_swim"
+          },
+          "currentStateName": "SwimMove"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_slipWall"
+          },
+          "currentStateName": "SlipFaceWall"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_drop"
+          },
+          "currentStateName": "SlipFaceWall"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_drop"
+          },
+          "currentStateName": "SlipBackWall"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_slipWall"
+          },
+          "currentStateName": "SlipBackWall"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_fly"
+          },
+          "currentStateName": "Fly"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_dash_lp"
+          },
+          "currentStateName": "DiveDash",
+          "otherStateNames": [
+            "DiveDashB",
+            "DiveTurn",
+            "DiveTurn2"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_stream_lp"
+          },
+          "currentStateName": "DiveStream",
+          "otherStateNames": [
+            "DiveStreamRoll_L",
+            "DiveStreamRoll_R"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_move_AS"
+          },
+          "currentStateName": "DiveMoveAS"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_out_dashFLoop"
+          },
+          "currentStateName": "Dive_Out_DashFLoop"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_dash_lp"
+          },
+          "currentStateName": "DiveIdle"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_moveF_A"
+          },
+          "currentStateName": "Dive_Out_Up"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_vfx_Avatar_Diving_Channel_LP"
+          },
+          "currentStateName": "DiveChannel_Loop"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_moveU_A"
+          },
+          "currentStateName": "DiveMoveU_A"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_moveF_A"
+          },
+          "currentStateName": "DiveMoveF_A",
+          "otherStateNames": [
+            "DiveMoveF_B"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_ActivitySkill_CommonMove_LP"
+          },
+          "currentStateName": "ActivitySkill_CommonMove",
+          "otherStateNames": [
+            "ActivitySkill_CommonMove"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_ActivitySkill_MagnetRush_Fly_Move_LP"
+          },
+          "currentStateName": "ActivitySkill_MagnetRush_Fly_Move",
+          "otherStateNames": [
+            "ActivitySkill_MagnetRush_Fly_Move"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Char_ActivitySkill_MagnetRush_Ground_Move_LP"
+          },
+          "currentStateName": "ActivitySkill_MagnetRush_Ground_Move",
+          "otherStateNames": [
+            "ActivitySkill_MagnetRush_Ground_Move"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_Sfx_Vehicle_Natsaurus_Shamansaurus_DropDown_LP"
+          },
+          "currentStateName": "ActivitySkill_MagnetRush_DropDown"
+        }
+      ],
+      "recurrentSpeeches": {
+        "Standby": {
+          "eventName": {
+            "text": "Play_vo_char_explore_idle"
+          },
+          "interval": {
+            "lower": 34.0,
+            "upper": 40.0
+          },
+          "start": {
+            "lower": 23.0,
+            "upper": 28.0
+          }
+        },
+        "Walk": {
+          "eventName": {
+            "text": ""
+          },
+          "interval": {
+            "lower": 10.0,
+            "upper": 14.0
+          },
+          "start": {
+            "lower": 13.0,
+            "upper": 16.0
+          }
+        },
+        "Run": {
+          "eventName": {
+            "text": ""
+          },
+          "interval": {
+            "lower": 8.0,
+            "upper": 11.0
+          },
+          "start": {
+            "lower": 9.0,
+            "upper": 13.0
+          }
+        },
+        "Sprint": {
+          "eventName": {
+            "text": ""
+          },
+          "interval": {
+            "lower": 6.0,
+            "upper": 9.0
+          },
+          "start": {
+            "lower": 7.0,
+            "upper": 12.0
+          }
+        }
+      }
+    },
+    "bodyTypeSwitch": {
+      "text": "Switch_Lady"
+    },
+    "moveStateAudio": {
+      "onStateBegin": [
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_fly"
+          },
+          "currentStateName": "Fly"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_drop"
+          },
+          "currentStateName": "Air",
+          "otherStateNames": [
+            "Fly"
+          ],
+          "usage": "InSet"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_dive_move_swim_idle"
+          },
+          "currentStateName": "CombatDive",
+          "otherStateNames": [
+            "Dive"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Play_sfx_char_dive_move_swim_idle"
+          },
+          "currentStateName": "Dive",
+          "otherStateNames": [
+            "CombatDive"
+          ],
+          "usage": "Except"
+        }
+      ],
+      "onStateEnd": [
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_fly"
+          },
+          "currentStateName": "Fly"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_drop"
+          },
+          "currentStateName": "Air"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_move_swim_idle"
+          },
+          "currentStateName": "Dive",
+          "otherStateNames": [
+            "CombatDive"
+          ],
+          "usage": "Except"
+        },
+        {
+          "audioEvent": {
+            "text": "Stop_sfx_char_dive_move_swim_idle"
+          },
+          "currentStateName": "CombatDive",
+          "otherStateNames": [
+            "Dive"
+          ],
+          "usage": "Except"
+        }
+      ]
+    },
+    "overrideEmitterName": "",
+    "voiceSwitch": {
+      "text": "Switch_Xianyun"
+    },
+    "CACPPFOLEDJ": 1.5,
+    "CFDGFECBFKL": 1.5
+  },
+  "combat": {
+    "beHit": {
+      "hitBloodEffect": ""
+    },
+    "combatLock": {
+      "lockShape": "CircleLockEnemyClose",
+      "lockType": "Avatar&Monster_Lv4",
+      "lockWeightYaxisParam": 0.2,
+      "lockWeightYaxisThreshold": 2.0
+    },
+    "die": {
+      "dieDisappearEffect": "Eff_Death_Avatar_Common",
+      "dieEndTime": 1.5,
+      "dieForceDisappearTime": 2.5,
+      "dieShaderData": "AvatarDie",
+      "hasAnimatorDie": true,
+      "ragDollDieEndTimeDelay": 0.4,
+      "useRagDoll": true
+    },
+    "property": {
+      "endureType": "Avatar_Catalyst",
+      "weight": 75.0
+    }
+  },
+  "common": {
+    "affectedByWorld": true,
+    "checkInSurface": true,
+    "effectAttachShape": {
+      "$type": "ConfigEffectAttachSkinnedMesh",
+      "mesh": "EffectMesh"
+    },
+    "height": 1.8448,
+    "mass": 10.0,
+    "modelHeight": 1.814
+  },
+  "equipController": {
+    "attachPoints": {
+      "equip01": "WeaponR",
+      "equip02": "WeaponL",
+      "equip03": "WeaponL"
+    },
+    "dissolveSheathFadeDelay": 0.075,
+    "dissolveSheathFadeTime": 2.0,
+    "dissolveTakeFadeTime": 0.4,
+    "sheathPoint": "WeaponBackPut",
+    "triggerToStates": [
+      {
+        "floatID": "PlaySpeed",
+        "floatValue": 0.5,
+        "trigger": "Close"
+      },
+      {
+        "floatID": "PlaySpeed",
+        "floatValue": 1.0,
+        "states": [
+          "NormalStandbyWeapon",
+          "BeHit",
+          "BeHitAir",
+          "Die"
+        ],
+        "trigger": "Open"
+      },
+      {
+        "floatID": "PlaySpeed",
+        "floatValue": 1.0,
+        "states": [
+          "NormalMoveWeaponPutaway/StandbyPutaway"
+        ],
+        "trigger": "Close"
+      },
+      {
+        "floatID": "PlaySpeed",
+        "floatValue": 0.5,
+        "states": [
+          "NormalMoveWeaponOver/StandbyPutawayOver"
+        ],
+        "trigger": "PlayDone"
+      },
+      {
+        "floatID": "PlaySpeed",
+        "floatValue": 2.0,
+        "playTime": 1.2,
+        "states": [
+          "Attack01/Attack01",
+          "Attack02/Attack02",
+          "Attack03/Attack03",
+          "Attack04/Attack04",
+          "ExtraAttack_BS/ExtraAttack_BS",
+          "ExtraAttack/ExtraAttack",
+          "ExtraAttack_AS/ExtraAttack_AS",
+          "FallingAnthem_AS_2/FallingAnthem_AS_2"
+        ],
+        "trigger": "Attack"
+      }
+    ]
+  },
+  "headControl": {
+    "animStates": [
+      "NormalStandby",
+      "NormalMove/WalkToRun",
+      "NormalMove/Walk",
+      "NormalMove/RunToWalk",
+      "NormalMove/Run",
+      "NormalMove/RunToIdle",
+      "NormalMove/WalkToIdle",
+      "NormalMove/RunningTurn",
+      "NormalMove/SprintToRun",
+      "NormalMove/SprintToIdle",
+      "Sprint",
+      "Climb/ClimbIdle",
+      "Ladder/LadderIdle",
+      "Swim/SwimIdle",
+      "NormalStandbyWeapon",
+      "NormalMoveWeapon/WalkToRunWeapon",
+      "NormalMoveWeapon/WalkWeapon",
+      "NormalMoveWeapon/RunToWalkWeapon",
+      "NormalMoveWeapon/RunWeapon",
+      "NormalMoveWeapon/RunToIdleWeapon",
+      "NormalMoveWeapon/WalkToIdleWeapon",
+      "NormalMoveWeapon/RunningTurnWeapon"
+    ],
+    "useHeadControl": true,
+    "DDCELBMJALH": "Body",
+    "JBBBHJFFCAF": "Head",
+    "LGEAGNPMHNC": "Neck"
+  },
+  "perform": {
+    "standby": {
+      "maxTime": 20.0,
+      "minTime": 10.0,
+      "performIDs": [
+        201,
+        202,
+        200,
+        200
+      ]
+    }
+  },
+  "specialPoint": {
+    "bulletAim": "RootNode",
+    "elementAbsorb": "PRIVATE_Pendant",
+    "elementDrop": "RootNode",
+    "elementPendant": "PRIVATE_Pendant"
+  },
   "stateLayers": {
     "defaultLayer": {
-      "$type": "GBGJJIIEMBD",
+      "$type": "ConfigNormalStateLayer",
       "layerIndexName": "",
-      "CPAANEIJCGD": "",
       "stateIDs": {
         "NormalStandby": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Standby": []
           },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
           "setAnimatorBoolean": [
@@ -195,14 +933,14 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "NormalMove": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "ShowUp": ["Audio_Lady_Showup"],
+            "ShowUp": [
+              "Audio_Lady_Showup"
+            ],
             "WalkToRun": [
               "Audio_Lady_WalkToRun",
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Twice"
@@ -226,7 +964,9 @@
               "Audio_Lady_RunToIdle",
               "Audio_Char_Liuyun_Catalyst_Foley_RunToIdle"
             ],
-            "WalkToIdle": ["Audio_Lady_WalkToIdle"],
+            "WalkToIdle": [
+              "Audio_Lady_WalkToIdle"
+            ],
             "RunningTurn": [],
             "SprintToRun": [
               "Audio_Lady_SprintToRun",
@@ -258,6 +998,10 @@
               "Audio_Char_Liuyun_Catalyst_Foley_FallOnGround"
             ]
           },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 1.0,
           "setAnimatorBoolean": [
@@ -265,12 +1009,10 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "SprintBS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "SprintBS": [
               "Audio_Lady_RunToSprint",
@@ -279,24 +1021,27 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Sprint_BS"
             ]
           },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {
+              "normalizeStart": 0.26
+            }
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill", "AimEnd"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill",
+            "AimEnd"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill",
-              "normalizeStart": 0.25999999046325684
+              "normalizeStart": 0.26
             }
           ],
-          "canChangeAvatar": [
-            {
-              "normalizeStart": 0.25999999046325684
-            }
-          ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Sprint": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Sprint": [
               "Ani_WalkSprint01",
@@ -305,6 +1050,10 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Twice"
             ]
           },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 1.0,
           "setAnimatorBoolean": [
@@ -312,22 +1061,25 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "SkiffNormal": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "SkiffNormal": []
           },
-          "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "Climb": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Climb",
           "animatorStates": {
             "ClimbMove0": [
               "ClimbStep",
@@ -353,90 +1105,118 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Once"
             ]
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
-          "actionPanelState": "Climb",
           "animatorTriggerOnLanded": "",
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "ClimbTransient": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "JumpWallReady": ["Audio_Lady_JumpUpWallReady"],
+            "JumpWallReady": [
+              "Audio_Lady_JumpUpWallReady"
+            ],
             "Standby2ClimbA": [
               "Audio_Lady_Standby2ClimbA",
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Once"
             ]
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
           "animatorTriggerOnLanded": "",
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "Upstairs": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Upstairs": [
               "Audio_Lady_Upstairs",
               "Audio_Char_Liuyun_Catalyst_Foley_Upstairs"
             ]
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
+          "animatorTriggerOnLanded": "",
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Slip": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "SlipFaceWall": ["Audio_Char_Liuyun_Catalyst_Foley_DropDown"],
-            "SlipBackWall": ["Audio_Char_Liuyun_Catalyst_Foley_DropDown"]
+            "SlipFaceWall": [
+              "Audio_Char_Liuyun_Catalyst_Foley_DropDown"
+            ],
+            "SlipBackWall": [
+              "Audio_Char_Liuyun_Catalyst_Foley_DropDown"
+            ]
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
           "animatorTriggerOnLanded": "",
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "Swim": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Swim",
           "animatorStates": {
-            "SwimIdle": ["Audio_Lady_SwimIdle"],
-            "SwimMove": ["SwimStep", "Audio_Lady_SwimMove"],
+            "SwimIdle": [
+              "Audio_Lady_SwimIdle"
+            ],
+            "SwimMove": [
+              "SwimStep",
+              "Audio_Lady_SwimMove"
+            ],
             "SwimDash": [
               "Audio_Lady_SwimDash",
               "Avatar_Lady_SwimDash_Hand_Effect"
             ],
-            "SwimJumpToWater": ["Audio_Lady_SwimJumpToWater"]
+            "SwimJumpToWater": [
+              "Audio_Lady_SwimJumpToWater"
+            ]
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
-          "actionPanelState": "Swim",
           "animatorTriggerOnLanded": "",
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "Fly": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Fly",
           "animatorStates": {
-            "Fly": ["Audio_Lady_Fly", "Audio_Char_Liuyun_Catalyst_Foley_Fly"],
+            "Fly": [
+              "Audio_Lady_Fly",
+              "Audio_Char_Liuyun_Catalyst_Foley_Fly"
+            ],
             "FlyStart": [
               "Audio_Lady_FlyStart",
               "FlyStart_Weapon",
               "Audio_Char_Liuyun_Catalyst_Foley_FlyStart"
             ]
           },
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseAirSkill"
             }
           ],
-          "actionPanelState": "Fly",
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Jump": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
           "animatorStates": {
             "Jump": [
               "Audio_Lady_Jump",
@@ -455,19 +1235,21 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Jump"
             ]
           },
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill", "AimEnd"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill",
+            "AimEnd"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseAirSkill"
             }
           ],
-          "actionPanelState": "Jump",
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Fall": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "JumpOffWall": [
               "Audio_Lady_Jump",
@@ -487,41 +1269,49 @@
             "DropDownLit": [],
             "WalkDropDownLit": []
           },
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseAirSkill"
             }
           ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "NormalStandbyWeapon": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "StandbyWeapon": []
           },
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
-          ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          ]
         },
         "NormalMoveWeapon": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "WalkToRunWeapon": ["Audio_Lady_WalkToRun"],
+            "WalkToRunWeapon": [
+              "Audio_Lady_WalkToRun"
+            ],
             "WalkWeapon": [
               "Audio_Lady_Walk",
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Twice"
             ],
-            "RunToWalkWeapon": ["Audio_Lady_RunToWalk"],
+            "RunToWalkWeapon": [
+              "Audio_Lady_RunToWalk"
+            ],
             "RunWeapon": [
               "Audio_Lady_Run",
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Twice"
@@ -534,25 +1324,37 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Twice"
             ],
             "RunningTurnWeapon": [],
-            "FallOnGroundWeapon": ["Audio_Lady_FallToGround"],
-            "FallOnGroundLitWeapon": ["Audio_Lady_FallToGround"],
-            "FallOnGroundMiddleWeapon": ["Audio_Lady_FallToGround"],
-            "FallToGroundRunWeapon": ["Audio_Lady_FallToGroundRun"],
-            "FallToGroundRunHardWeapon": ["Audio_Lady_FallToGroundRunHard"]
+            "FallOnGroundWeapon": [
+              "Audio_Lady_FallToGround"
+            ],
+            "FallOnGroundLitWeapon": [
+              "Audio_Lady_FallToGround"
+            ],
+            "FallOnGroundMiddleWeapon": [
+              "Audio_Lady_FallToGround"
+            ],
+            "FallToGroundRunWeapon": [
+              "Audio_Lady_FallToGroundRun"
+            ],
+            "FallToGroundRunHardWeapon": [
+              "Audio_Lady_FallToGroundRunHard"
+            ]
           },
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 2.0,
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
-          ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          ]
         },
         "NormalMoveWeaponPutaway": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "StandbyPutaway": [
               "Lady_Catalyst_Putaway_Standby",
@@ -573,25 +1375,31 @@
               "Audio_Lady_Catalyst_RunToSprintPutAway"
             ]
           },
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 2.0,
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
-          ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          ]
         },
         "NormalMoveWeaponOver": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "StandbyPutawayOver": [],
             "WalkPutawayOver": [],
             "RunPutawayOver": [],
             "RunToSprintWeaponOver": []
           },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 2.0,
           "setAnimatorBoolean": [
@@ -599,12 +1407,11 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "JumpWeapon": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
           "animatorStates": {
             "JumpWeapon": [
               "Audio_Lady_Jump",
@@ -619,15 +1426,18 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Once"
             ]
           },
-          "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Jump",
           "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          "battouOnStart": true,
+          "canChangeAvatar": [
+            {}
+          ],
+          "canDoSkill": true,
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ]
         },
         "FallWeapon": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "DropDownWeapon": [
               "Audio_Lady_DropDown",
@@ -636,12 +1446,14 @@
             "DropDownLitWeapon": [],
             "WalkDropDownLitWeapon": []
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
           "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          "battouOnStart": true,
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ]
         },
         "BeHit": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Hit_L": [
               "Audio_Lady_Hit_L",
@@ -652,16 +1464,21 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Hit"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "resetAnimatorTriggerOnEnter": ["BeHit", "HitAir2HitDrop"],
-          "resetAnimatorTriggerOnExit": ["DoSkill"],
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
           "cameraType": "combatBeHit",
           "jumpCancelEnd": 0.0,
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnEnter": [
+            "BeHit",
+            "HitAir2HitDrop"
+          ],
+          "resetAnimatorTriggerOnExit": [
+            "DoSkill"
+          ]
         },
         "HitThrow": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Hit_Throw_Ground": [
               "BeHitAir_Weapon",
@@ -669,58 +1486,84 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Hit_Throw_Ground"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "resetAnimatorTriggerOnEnter": ["BeHit", "HitAir2HitDrop"],
-          "resetAnimatorTriggerOnExit": ["DoSkill"],
+          "animatorTriggerOnLanded": "",
           "cameraType": "combatBeHit",
           "jumpCancelEnd": 0.0,
-          "animatorTriggerOnLanded": "",
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnEnter": [
+            "BeHit",
+            "HitAir2HitDrop"
+          ],
+          "resetAnimatorTriggerOnExit": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "BeHitAir": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "CombatAir",
           "animatorStates": {
-            "Hit_Throw": ["Audio_Lady_Hit_Throw", "BeHitAir_Weapon"],
-            "Hit_ThrowAir": ["Audio_Lady_DropDown", "BeHitAir_Weapon"],
+            "Hit_Throw": [
+              "Audio_Lady_Hit_Throw",
+              "BeHitAir_Weapon"
+            ],
+            "Hit_ThrowAir": [
+              "Audio_Lady_DropDown",
+              "BeHitAir_Weapon"
+            ],
             "Struggle": [
               "BeHitAir_Weapon",
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_ThreeTimes"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
-          "resetAnimatorTriggerOnEnter": ["BeHit"],
-          "resetAnimatorTriggerOnExit": ["DoSkill"],
-          "cameraType": "combatBeHit",
-          "actionPanelState": "CombatAir",
-          "jumpCancelEnd": 0.0,
           "animatorTriggerOnLanded": "",
+          "cameraType": "combatBeHit",
+          "jumpCancelEnd": 0.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnEnter": [
+            "BeHit"
+          ],
+          "resetAnimatorTriggerOnExit": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "Die": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "DiveDie": ["Die", "Audio_Lady_Dive_Die"],
-            "FallDie": ["Audio_Lady_NormalDie"],
+            "DiveDie": [
+              "Die",
+              "Audio_Lady_Dive_Die"
+            ],
+            "FallDie": [
+              "Audio_Lady_NormalDie"
+            ],
             "NormalDie": [
               "Die",
               "Audio_Lady_NormalDie",
               "Audio_Char_Liuyun_Catalyst_Foley_Widgets_Once"
             ],
-            "SwimDie": ["Swim_Die", "Audio_Lady_SwimDie"],
-            "HitGroundDie": ["Die", "Audio_Lady_Death"]
+            "SwimDie": [
+              "Swim_Die",
+              "Audio_Lady_SwimDie"
+            ],
+            "HitGroundDie": [
+              "Die",
+              "Audio_Lady_Death"
+            ]
           },
           "animatorTriggerOnLanded": ""
         },
         "Die_RagDoll": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "FallDie_AS": []
           },
-          "enableRagDoll": true,
-          "animatorTriggerOnLanded": ""
+          "animatorTriggerOnLanded": "",
+          "enableRagDoll": true
         },
         "Attack01": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Attack01": [
               "Liuyun_Attack01",
@@ -729,9 +1572,18 @@
               "Audio_Char_Liuyun_Catalyst_Attack01"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
+          "ignorePreSheath": true,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseExtra"
@@ -739,15 +1591,10 @@
             {
               "name": "&CanCancelSkill"
             }
-          ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true,
-          "ignorePreSheath": true
+          ]
         },
         "Attack02": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Attack02": [
               "Liuyun_Attack02",
@@ -756,9 +1603,17 @@
               "Audio_Char_Liuyun_Catalyst_Attack02"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseExtra"
@@ -766,14 +1621,10 @@
             {
               "name": "&CanCancelSkill"
             }
-          ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          ]
         },
         "Attack03": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Attack03": [
               "Liuyun_Attack03",
@@ -782,9 +1633,17 @@
               "Audio_Char_Liuyun_Catalyst_Attack03"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseExtra"
@@ -793,14 +1652,10 @@
               "name": "&CanCancelSkill"
             }
           ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true,
           "sheatheOnEnd": true
         },
         "Attack04": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Attack04": [
               "Liuyun_Attack04",
@@ -809,9 +1664,18 @@
               "Audio_Char_Liuyun_Catalyst_Attack04"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
+          "ignorePreSheath": true,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseExtra"
@@ -820,15 +1684,10 @@
               "name": "&CanCancelSkill"
             }
           ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true,
-          "sheatheOnEnd": true,
-          "ignorePreSheath": true
+          "sheatheOnEnd": true
         },
         "ExtraAttack_BS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ExtraAttack_BS": [
               "Liuyun_ExtraAttack_BS",
@@ -836,22 +1695,28 @@
               "Audio_Char_Liuyun_Catalyst_ExtraAttack_BS"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "ignorePreSheath": true,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill"
             }
-          ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true,
-          "ignorePreSheath": true
+          ]
         },
         "ExtraAttack": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ExtraAttack": [
               "Liuyun_ExtraAttack",
@@ -859,27 +1724,43 @@
               "Audio_Char_Liuyun_Catalyst_ExtraAttack"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
+          "ignorePreSheath": true,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill"
             }
-          ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true,
-          "ignorePreSheath": true
+          ]
         },
         "ExtraAttack_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "ExtraAttack_AS": ["Audio_Char_Liuyun_Catalyst_ExtraAttack_AS"]
+            "ExtraAttack_AS": [
+              "Audio_Char_Liuyun_Catalyst_ExtraAttack_AS"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "cameraType": "combatNormal",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill"
@@ -887,14 +1768,12 @@
             {
               "name": "&CanUseSkill"
             }
-          ],
-          "cameraType": "combatNormal",
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          ]
         },
         "Liuyun_ElementalArt_Combo_01": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalArt_Combo_01": [
               "CombatAir_Disable_Liuyun",
@@ -903,27 +1782,31 @@
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Combo_01"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "canDoSkill": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "enableCCD": true,
+          "flyCancelEnd": 1.0,
+          "flyCancelStart": 0.3,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "PRIVATE_AirUseSkill",
-              "normalizeStart": 0.15600000321865082
+              "normalizeStart": 0.156
             }
           ],
-          "enableCCD": true,
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
-          "flyCancelStart": 0.30000001192092896,
-          "flyCancelEnd": 1.0,
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "Liuyun_ElementalArt_Ground_02": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalArt_Ground_02": [
               "CombatAir_Disable_Liuyun",
@@ -932,29 +1815,33 @@
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Gound_02"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "canDoSkill": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "enableCCD": true,
+          "flyCancelEnd": 1.0,
+          "flyCancelStart": 0.3,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "PRIVATE_AirUseSkill",
-              "normalizeStart": 0.15600000321865082
+              "normalizeStart": 0.156
             }
           ],
-          "enableCCD": true,
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
-          "flyCancelStart": 0.30000001192092896,
-          "flyCancelEnd": 1.0,
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "sheatheOnStart": true,
-          "MGJAKDIDKJD": 0.699999988079071,
-          "ADBFAABIDME": 1.0
+          "sprintCancelEnd": -1.0,
+          "NACJCKHNANB": 0.7,
+          "LIHLDJDGBHP": 1.0
         },
         "Liuyun_ElementalArt_Ground_03": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalArt_Ground_03": [
               "Liuyun_ElementalArt_Combo_03",
@@ -964,30 +1851,34 @@
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Gound_03"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "canDoSkill": true,
           "cullingModelAlwaysAnimate": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "enableCCD": true,
+          "flyCancelEnd": 1.0,
+          "flyCancelStart": 0.2,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "PRIVATE_AirUseSkill",
-              "normalizeStart": 0.1899999976158142
+              "normalizeStart": 0.19
             }
           ],
-          "enableCCD": true,
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
-          "flyCancelStart": 0.20000000298023224,
-          "flyCancelEnd": 1.0,
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "sheatheOnStart": true,
-          "MGJAKDIDKJD": 0.30000001192092896,
-          "ADBFAABIDME": 1.0
+          "sprintCancelEnd": -1.0,
+          "NACJCKHNANB": 0.3,
+          "LIHLDJDGBHP": 1.0
         },
         "Liuyun_ElementalArt_Fly_02": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalArt_Fly_02": [
               "CombatAir_Disable_Liuyun",
@@ -996,30 +1887,34 @@
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Fly_02"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
+          "cameraType": "combatNormal",
           "canDoSkill": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "enableCCD": true,
+          "flyCancelEnd": 1.0,
+          "flyCancelStart": 0.2,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "PRIVATE_AirUseSkill",
-              "normalizeStart": 0.15600000321865082
+              "normalizeStart": 0.156
             }
           ],
-          "enableCCD": true,
-          "cameraType": "combatNormal",
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
-          "flyCancelStart": 0.20000000298023224,
-          "flyCancelEnd": 1.0,
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "sheatheOnStart": true,
-          "MGJAKDIDKJD": 0.699999988079071,
-          "ADBFAABIDME": 1.0
+          "sprintCancelEnd": -1.0,
+          "NACJCKHNANB": 0.7,
+          "LIHLDJDGBHP": 1.0
         },
         "Liuyun_ElementalArt_Fly_03": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalArt_Fly_03": [
               "Liuyun_ElementalArt_Combo_03",
@@ -1029,31 +1924,35 @@
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Fly_03"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
+          "cameraType": "combatNormal",
           "canDoSkill": true,
           "cullingModelAlwaysAnimate": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "enableCCD": true,
+          "flyCancelEnd": 1.0,
+          "flyCancelStart": 0.2,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "PRIVATE_AirUseSkill",
-              "normalizeStart": 0.1899999976158142
+              "normalizeStart": 0.19
             }
           ],
-          "enableCCD": true,
-          "cameraType": "combatNormal",
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
-          "flyCancelStart": 0.20000000298023224,
-          "flyCancelEnd": 1.0,
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "sheatheOnStart": true,
-          "MGJAKDIDKJD": 0.30000001192092896,
-          "ADBFAABIDME": 1.0
+          "sprintCancelEnd": -1.0,
+          "NACJCKHNANB": 0.3,
+          "LIHLDJDGBHP": 1.0
         },
         "Liuyun_ExtraFallingAttack_BS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.0,
           "animatorStates": {
             "Liuyun_ExtraFallingAttack_BS": [
               "Liuyun_ExtraFallingAttack_BS",
@@ -1061,45 +1960,62 @@
               "Audio_Char_Liuyun_Catalyst_ExtraFallingAttack_BS"
             ]
           },
-          "MOKBIKEEHMJ": "combatAir",
-          "addEndure": 0.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
-          "enableCCD": true,
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
           "animatorTriggerOnLanded": "PRIVATE_FallingAttack_End",
-          "sheatheOnStart": true
+          "enableCCD": true,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "Liuyun_ExtraFallingAttack_Loop": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
+          "addEndure": 0.0,
           "animatorStates": {
             "Liuyun_ExtraFallingAttack_Loop": []
           },
-          "MOKBIKEEHMJ": "combatAir",
-          "cullingModelAlwaysAnimate": true,
-          "addEndure": 0.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
-          "enableCCD": true,
-          "actionPanelState": "Jump",
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
           "animatorTriggerOnLanded": "PRIVATE_FallingAttack_End",
-          "sheatheOnStart": true
+          "cullingModelAlwaysAnimate": true,
+          "enableCCD": true,
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "Liuyun_ExtraFallingAttack_Strike": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.0,
           "animatorStates": {
             "Liuyun_ExtraFallingAttack_Strike": [
               "Interaction_Bad",
               "Audio_Char_Liuyun_Catalyst_ExtraFallingAttack_Strike"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {
+              "normalizeStart": 0.35
+            }
+          ],
           "canDoSkill": true,
           "cullingModelAlwaysAnimate": true,
-          "addEndure": 0.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "jumpCancelStart": 0.5,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill",
@@ -1110,27 +2026,29 @@
               "normalizeStart": 0.5
             }
           ],
-          "canChangeAvatar": [
-            {
-              "normalizeStart": 0.3499999940395355
-            }
-          ],
-          "jumpCancelStart": 0.5,
-          "sprintCancelStart": 0.3499999940395355,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelStart": 0.35
         },
         "Liuyun_ExtraFallingAttack_Strike_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ExtraFallingAttack_Strike_AS": [
               "Audio_Char_Liuyun_Catalyst_ExtraFallingAttack_AS"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "flyCancelEnd": 1.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill"
@@ -1139,13 +2057,11 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "flyCancelEnd": 1.0,
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Liuyun_ElementalArt_Landed": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalArt_Landed_01": [
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Landed_01"
@@ -1154,9 +2070,12 @@
               "Audio_Char_Liuyun_Catalyst_ElementalArt_Landed_02"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "addEndure": 0.6000000238418579,
+          "moveType": "combatMove",
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill"
@@ -1165,12 +2084,11 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Liuyun_ElementalBurst": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.0,
           "animatorStates": {
             "Liuyun_ElementalBurst": [
               "Liuyun_ElementalBurst",
@@ -1178,26 +2096,33 @@
               "Audio_Char_Liuyun_Catalyst_ElementalBurst"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "addEndure": 0.0,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
-          "jumpCancelEnd": -1.0,
-          "sprintCancelEnd": -1.0,
           "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "jumpCancelEnd": -1.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "Liuyun_ElementalBurst_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.6,
           "animatorStates": {
             "Liuyun_ElementalBurst_AS": [
               "Liuyun_ElementalBurst_AS",
               "Audio_Char_Liuyun_Catalyst_ElementalBurst_AS"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "addEndure": 0.6000000238418579,
-          "resetAnimatorTriggerOnExit": ["BeHit"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanCancelSkill"
@@ -1206,24 +2131,23 @@
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnEnd": true
         },
         "FallingAnthem_BS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Fly",
+          "addEndure": 0.0,
           "animatorStates": {
             "FallingAnthem_BS_1": [
               "Audio_Char_Liuyun_Catalyst_FallingAnthem_BS_1",
               "Emo_Lady_Catalyst_FallingAttack_BS_01"
             ],
-            "FallingAnthem_BS_2": ["Emo_Lady_Catalyst_FallingAttack_BS_02"]
+            "FallingAnthem_BS_2": [
+              "Emo_Lady_Catalyst_FallingAttack_BS_02"
+            ]
           },
-          "MOKBIKEEHMJ": "combatAir",
-          "addEndure": 0.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "cameraType": "combatNormal",
-          "actionPanelState": "Fly",
           "equipReattach": [
             {
               "equip": "equip01",
@@ -1231,30 +2155,39 @@
             }
           ],
           "jumpCancelEnd": -1.0,
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "FallingAnthem_Loop": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Fly",
+          "addEndure": 0.0,
           "animatorStates": {
             "FallingAnthem_Loop": [],
             "FallingAnthem_Loop_Low": []
           },
-          "MOKBIKEEHMJ": "combatAir",
-          "addEndure": 0.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
-          "actionPanelState": "Fly",
+          "animatorTriggerOnLanded": "HitAir2HitDrop",
           "equipReattach": [
             {
               "equip": "equip01",
               "targetPoint": "WeaponR2"
             }
           ],
-          "animatorTriggerOnLanded": "HitAir2HitDrop",
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "FallingAnthem_AS_1": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "FallingAnthem_AS_1": [
               "Liuyun_FallingAnthem_Strike",
@@ -1263,9 +2196,8 @@
               "Emo_Lady_Catalyst_FallingAttack_AS_01"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
           "equipReattach": [
             {
               "equip": "equip01",
@@ -1273,39 +2205,51 @@
             }
           ],
           "jumpCancelEnd": -1.0,
-          "animatorTriggerOnLanded": "",
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "FallingAnthem_AS_2": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "FallingAnthem_AS_2": [
               "Audio_Char_Liuyun_Catalyst_FallingAnthem_AS_2",
               "Emo_Lady_Catalyst_FallingAttack_AS_02"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "canDoSkill": true,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
-          "setAnimatorBoolean": [
-            {
-              "name": "&CanUseSkill",
-              "normalizeStart": 0.05000000074505806
-            }
+          "animatorTriggerOnLanded": "",
+          "battouOnStart": true,
+          "canChangeAvatar": [
+            {}
           ],
-          "canChangeAvatar": [{}],
+          "canDoSkill": true,
           "equipReattach": [
             {
               "equip": "equip01",
               "targetPoint": "WeaponR2"
             }
           ],
-          "jumpCancelStart": 0.10000000149011612,
-          "animatorTriggerOnLanded": "",
-          "battouOnStart": true
+          "jumpCancelStart": 0.1,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseSkill",
+              "normalizeStart": 0.05
+            }
+          ]
         },
         "Sit": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Perform",
           "animatorStates": {
             "SitDown": [
               "Audio_Girl_SitDown",
@@ -1317,14 +2261,14 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Sit"
             ]
           },
-          "MOKBIKEEHMJ": "performMove",
-          "massRatio": 100.0,
-          "actionPanelState": "Perform",
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "performMove",
           "sheatheOnStart": true
         },
         "SitB": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Perform",
           "animatorStates": {
             "SitBDown": [
               "Audio_Girl_SitDown",
@@ -1336,16 +2280,17 @@
               "Audio_Char_Liuyun_Catalyst_Foley_Sit"
             ]
           },
-          "MOKBIKEEHMJ": "performMove",
-          "massRatio": 100.0,
-          "actionPanelState": "Perform",
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "performMove",
           "sheatheOnStart": true
         },
         "StandbyShow": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "StandbyVoice": ["Audio_Lady_StandbyVoice"],
+            "StandbyVoice": [
+              "Audio_Lady_StandbyVoice"
+            ],
             "StandbyShow_01": [
               "Manekin_Liuyun_Show01",
               "Audio_Char_Foley_Catalyst_Liuyun_StandbyShow_01",
@@ -1357,20 +2302,22 @@
               "Emo_Lady_Catalyst_Liuyun_Show_02"
             ]
           },
-          "MOKBIKEEHMJ": "performMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
+          "moveType": "performMove",
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "TakePhotos": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "Think01BS": [],
             "Akimbo02BS": [],
@@ -1382,227 +2329,496 @@
           "animatorTriggerOnLanded": ""
         },
         "Channel_BS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "ChannelBS": ["Emo_Avatar_Common_Manekin_Default"]
+            "ChannelBS": [
+              "Emo_Avatar_Common_Manekin_Default"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Channel_Loop": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ChannelLoop": []
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Channel_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ChannelAS": []
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "PlayMusic_Lyre": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "PlayMusic_Lyre_BS": [
-              "PlayMusic_Lyre_Lady",
-              "Audio_Char_Common_PlayMusic_Lyrc_BS"
+              "PlayMusic_Lyre_Lady"
             ],
-            "PlayMusic_Lyre_Loop": ["PlayMusic_Lyre_Lady_Loop"]
+            "PlayMusic_Lyre_Loop": [
+              "PlayMusic_Lyre_Lady_Loop"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "PlayMusic_Lyre_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "PlayMusic_Lyre_AS": [
-              "PlayMusic_Lyre_Lady_AS",
-              "Audio_Char_Common_PlayMusic_Lyrc_AS"
+              "PlayMusic_Lyre_Lady_AS"
             ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "PlayMusic_Qin": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "PlayMusic_Qin_BS": ["PlayMusic_Qin_Lady"],
-            "PlayMusic_Qin_Loop": ["PlayMusic_Qin_Lady_Loop"]
+            "PlayMusic_Qin_BS": [
+              "PlayMusic_Qin_Lady"
+            ],
+            "PlayMusic_Qin_Loop": [
+              "PlayMusic_Qin_Lady_Loop"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "PlayMusic_Qin_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "PlayMusic_Qin_AS": ["PlayMusic_Qin_Lady_AS"]
+            "PlayMusic_Qin_AS": [
+              "PlayMusic_Qin_Lady_AS"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "PlayMusic_Drum": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "PlayMusic_Drum_BS": ["PlayMusic_Drum_Lady"],
-            "PlayMusic_Drum_Loop": ["PlayMusic_Drum_Lady_Loop"]
+            "PlayMusic_Drum_BS": [
+              "PlayMusic_Drum_Lady"
+            ],
+            "PlayMusic_Drum_Loop": [
+              "PlayMusic_Drum_Lady_Loop"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "PlayMusic_Drum_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "PlayMusic_Drum_AS": ["PlayMusic_Drum_Lady_AS"]
+            "PlayMusic_Drum_AS": [
+              "PlayMusic_Drum_Lady_AS"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "PlayMusic_FrenchHorn": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "PlayMusic_FrenchHorn_BS": ["PlayMusic_Frenchhorn_Lady"],
-            "PlayMusic_FrenchHorn_Loop": ["PlayMusic_Frenchhorn_Lady_Loop"]
+            "PlayMusic_FrenchHorn_BS": [
+              "PlayMusic_Frenchhorn_Lady"
+            ],
+            "PlayMusic_FrenchHorn_Loop": [
+              "PlayMusic_Frenchhorn_Lady_Loop"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
-          "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
           "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "sheatheOnStart": true
         },
         "PlayMusic_FrenchHorn_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
-            "PlayMusic_FrenchHorn_AS": ["PlayMusic_Frenchhorn_Lady_AS"]
+            "PlayMusic_FrenchHorn_AS": [
+              "PlayMusic_Frenchhorn_Lady_AS"
+            ]
           },
-          "MOKBIKEEHMJ": "combatMove",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
+        "PlayMusic_NatlanKeyBoard": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorStates": {
+            "PlayMusic_NatlanKeyBoard_BS": [
+              "PlayMusic_NatlanKeyBoard_Lady"
+            ],
+            "PlayMusic_NatlanKeyBoard_Loop": [
+              "PlayMusic_NatlanKeyBoard_Lady_Loop"
+            ]
+          },
+          "animatorTriggerOnLanded": "",
+          "massRatio": 100.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "sheatheOnStart": true
+        },
+        "PlayMusic_NatlanKeyBoard_AS": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorStates": {
+            "PlayMusic_NatlanKeyBoard_AS": [
+              "PlayMusic_NatlanKeyBoard_Lady_AS"
+            ]
+          },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
+          "canDoSkill": true,
+          "massRatio": 100.0,
+          "moveType": "combatMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseSkill"
+            }
+          ],
+          "sheatheOnStart": true
+        },
+        "ActivitySkill_MagnetRush_DropDown": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_DropDown": [
+              "Audio_Char_MoonSpirit_ActivitySkill_MagnetRush_DropDown"
+            ]
+          },
+          "animatorTriggerOnLanded": "",
+          "canDoSkill": true,
+          "flyCancelEnd": 1.0,
+          "moveType": "combatAir",
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseAirSkill"
+            }
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
+        },
+        "ActivitySkill_MagnetRush_SkillState": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_SkillState": [
+              "Audio_Char_MoonSpirit_ActivitySkill_MagnetRush_SkillState",
+              "MagnetRush_NoFallOnGround"
+            ]
+          },
+          "animatorTriggerOnLanded": "",
+          "canDoSkill": true,
+          "flyCancelEnd": 1.0,
+          "massRatio": 100.0,
+          "moveType": "combatAir",
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseAirSkill"
+            }
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
+        },
+        "ActivitySkill_MagnetRush_Ground_Idle": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.2,
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_Ground_Idle": []
+          },
+          "animatorTriggerOnLanded": "",
+          "canDoSkill": true,
+          "enableCCD": true,
+          "moveType": "combatSkillMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseSkill"
+            }
+          ],
+          "sheatheOnStart": true
+        },
+        "ActivitySkill_MagnetRush_Ground_Move": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.2,
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_Ground_Move": []
+          },
+          "animatorTriggerOnLanded": "",
+          "canDoSkill": true,
+          "enableCCD": true,
+          "moveType": "combatSkillMove",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseSkill"
+            }
+          ],
+          "sheatheOnStart": true
+        },
+        "ActivitySkill_MagnetRush_Jump": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.6,
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_Jump": [
+              "Audio_Char_MoonSpirit_ActivitySkill_MagnetRush_Jump",
+              "MagnetRush_NoFallOnGround"
+            ]
+          },
+          "animatorTriggerOnLanded": "",
+          "cameraType": "combatNormal",
+          "canDoSkill": true,
+          "flyCancelEnd": 1.0,
+          "moveType": "combatAir",
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseAirSkill"
+            }
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
+        },
+        "ActivitySkill_MagnetRush_Fly_Idle": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_Fly_Idle": []
+          },
+          "animatorTriggerOnLanded": "",
+          "canDoSkill": true,
+          "flyCancelEnd": 1.0,
+          "moveType": "combatAir",
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseAirSkill"
+            }
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
+        },
+        "ActivitySkill_MagnetRush_Fly_Move": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorStates": {
+            "ActivitySkill_MagnetRush_Fly_Move": []
+          },
+          "animatorTriggerOnLanded": "",
+          "canDoSkill": true,
+          "flyCancelEnd": 1.0,
+          "moveType": "combatAir",
+          "setAnimatorBoolean": [
+            {
+              "name": "&CanUseAirSkill"
+            }
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
+        },
         "ActivitySkill_ElectricCoreFly": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ActivitySkill_ElectricCoreFly": []
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "",
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnEnter": ["ElectricCoreFly_End"],
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnEnter": [
+            "ElectricCoreFly_End"
+          ],
           "resetAnimatorTriggerOnExit": [
             "BeHit",
             "DoSkill",
             "Jump",
             "ElectricCoreFly_End"
           ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "ActivitySkill_GrapplingHook": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ActivitySkill_GrapplingHook": []
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "",
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnEnter": ["GrapplingHook_Drop"],
+          "moveType": "combatAir",
+          "resetAnimatorTriggerOnEnter": [
+            "GrapplingHook_Drop"
+          ],
           "resetAnimatorTriggerOnExit": [
             "BeHit",
             "DoSkill",
             "Jump",
             "GrapplingHook_Drop"
           ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "ActivitySkill_CustomSkill01": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ActivitySkill_CustomSkill01": []
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
           "massRatio": 100.0,
+          "moveType": "combatAir",
           "resetAnimatorTriggerOnEnter": [
             "CustomSkill_End_Fly",
             "CustomSkill_End_Drop"
@@ -1614,17 +2830,17 @@
             "CustomSkill_End_Fly",
             "CustomSkill_End_Drop"
           ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "ActivitySkill_CustomSkill02": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "ActivitySkill_CustomSkill02": []
           },
-          "MOKBIKEEHMJ": "combatAir",
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
           "massRatio": 100.0,
+          "moveType": "combatAir",
           "resetAnimatorTriggerOnEnter": [
             "CustomSkill_End_Fly",
             "CustomSkill_End_Drop"
@@ -1636,259 +2852,379 @@
             "CustomSkill_End_Fly",
             "CustomSkill_End_Drop"
           ],
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "ActivitySkill_CommonMove": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "addEndure": 0.0,
           "animatorStates": {
             "ActivitySkill_CommonMove": []
           },
-          "addEndure": 0.0,
-          "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
-          "enableBoneFollowMove": true,
-          "jumpCancelStart": -1.0,
-          "sprintCancelStart": -1.0,
           "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "jumpCancelStart": -1.0,
+          "massRatio": 100.0,
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
+          "sheatheOnStart": true,
+          "sprintCancelStart": -1.0,
+          "HFCHOHEJKDG": true
         },
         "DiveChannel_BS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
             "DiveChannelBS": [
               "Emo_Avatar_Common_Manekin_Default",
               "Audio_Lady_DiveChannel_BS"
             ]
           },
-          "MOKBIKEEHMJ": "combatDive",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "sprintCancelEnd": -1.0,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "DiveChannel_Loop": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
             "DiveChannelLoop": []
           },
-          "MOKBIKEEHMJ": "combatDive",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "sprintCancelEnd": -1.0,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "DiveChannel_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
-            "DiveChannelAS": ["Audio_Lady_DiveChannel_AS"]
+            "DiveChannelAS": [
+              "Audio_Lady_DiveChannel_AS"
+            ]
           },
-          "MOKBIKEEHMJ": "combatDive",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "canDoSkillStart": 0.30000001192092896,
+          "canDoSkillStart": 0.3,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "sprintCancelStart": 0.11999999731779099,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelStart": 0.12
         },
         "DiveCast_BS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
             "DiveCast_BS": [
               "Emo_Avatar_Common_Manekin_Default",
               "Audio_Lady_DiveCast_BS"
             ]
           },
-          "MOKBIKEEHMJ": "combatDive",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "sprintCancelEnd": -1.0,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "DiveCast_Loop": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
             "DiveCast_Loop": []
           },
-          "MOKBIKEEHMJ": "combatDive",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "sprintCancelEnd": -1.0,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelEnd": -1.0
         },
         "DiveCast_AS": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
-            "DiveCast_AS": ["Audio_Lady_DiveCast_AS"]
+            "DiveCast_AS": [
+              "Audio_Lady_DiveCast_AS"
+            ]
           },
-          "MOKBIKEEHMJ": "combatDive",
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "canDoSkillStart": 0.10000000149011612,
+          "canDoSkillStart": 0.1,
           "massRatio": 100.0,
-          "resetAnimatorTriggerOnExit": ["BeHit", "DoSkill", "Jump"],
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnExit": [
+            "BeHit",
+            "DoSkill",
+            "Jump"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "sprintCancelStart": 0.09000000357627869,
-          "animatorTriggerOnLanded": "",
-          "sheatheOnStart": true
+          "sheatheOnStart": true,
+          "sprintCancelStart": 0.09
         },
         "Dive": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
             "DiveIdle": [],
-            "DiveMoveBS": ["Audio_Lady_Dive_MoveBS"],
-            "DiveMoveAS": ["Audio_Lady_Dive_MoveAS"],
-            "DiveMoveU_A": ["Audio_Lady_Dive_MoveU_A"],
-            "DiveMoveU_B": ["Audio_Lady_Dive_MoveU_B"],
+            "DiveMoveBS": [
+              "Audio_Lady_Dive_MoveBS"
+            ],
+            "DiveMoveAS": [
+              "Audio_Lady_Dive_MoveAS"
+            ],
+            "DiveMoveU_A": [
+              "Audio_Lady_Dive_MoveU_A"
+            ],
+            "DiveMoveU_B": [
+              "Audio_Lady_Dive_MoveU_B"
+            ],
             "DiveMoveF_A": [],
-            "DiveMoveF_B": ["Audio_Lady_Dive_MoveF_B"],
-            "DiveMoveD_A": ["Audio_Lady_Dive_MoveD_A"],
-            "DiveMoveD_B": ["Audio_Lady_Dive_MoveD_B"],
-            "DiveTurn": ["Audio_Lady_Dive_Turn"],
-            "DiveTurnAS": ["Audio_Lady_Dive_Turn_AS"],
-            "DiveTurn2": ["Audio_Lady_Dive_Turn"],
-            "DiveTurnAS2": ["Audio_Lady_Dive_Turn_AS"],
-            "DiveDashBS": ["Audio_Lady_Dive_Dash_BS"],
-            "DiveDashAS": ["Audio_Lady_Dive_Dash_AS"],
+            "DiveMoveF_B": [
+              "Audio_Lady_Dive_MoveF_B"
+            ],
+            "DiveMoveD_A": [
+              "Audio_Lady_Dive_MoveD_A"
+            ],
+            "DiveMoveD_B": [
+              "Audio_Lady_Dive_MoveD_B"
+            ],
+            "DiveTurn": [
+              "Audio_Lady_Dive_Turn"
+            ],
+            "DiveTurnAS": [
+              "Audio_Lady_Dive_Turn_AS"
+            ],
+            "DiveTurn2": [
+              "Audio_Lady_Dive_Turn"
+            ],
+            "DiveTurnAS2": [
+              "Audio_Lady_Dive_Turn_AS"
+            ],
+            "DiveDashBS": [
+              "Audio_Lady_Dive_Dash_BS"
+            ],
+            "DiveDashAS": [
+              "Audio_Lady_Dive_Dash_AS"
+            ],
             "DiveDash": [],
-            "DiveDashB": ["Audio_Lady_Dive_Out_DashB"],
-            "DiveSuperDash": ["Audio_Lady_Dive_SuperDash"],
-            "DiveSuperDash2": ["Audio_Lady_Dive_SuperDash2"]
+            "DiveDashB": [
+              "Audio_Lady_Dive_Out_DashB"
+            ],
+            "DiveSuperDash": [
+              "Audio_Lady_Dive_SuperDash"
+            ],
+            "DiveSuperDash2": [
+              "Audio_Lady_Dive_SuperDash2"
+            ]
           },
+          "animatorTriggerOnLanded": "",
+          "canChangeAvatar": [
+            {}
+          ],
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "canChangeAvatar": [{}],
-          "actionPanelState": "Dive",
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "Dive_In_Out": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
-            "Dive_In_Up": ["Audio_Lady_Dive_In_Up"],
-            "Dive_In_Side": ["Audio_Lady_Dive_In_Side"],
-            "Dive_In_Bottom": ["Audio_Lady_Dive_In_Bottom"],
-            "Dive_Out_Side": ["Audio_Lady_Dive_Out_Side"],
-            "Dive_Out_Bottom": ["Audio_Lady_Dive_Out_Bottom"],
-            "Dive_Out_Up": ["Audio_Lady_Dive_Out_Up"]
+            "Dive_In_Up": [
+              "Audio_Lady_Dive_In_Up"
+            ],
+            "Dive_In_Side": [
+              "Audio_Lady_Dive_In_Side"
+            ],
+            "Dive_In_Bottom": [
+              "Audio_Lady_Dive_In_Bottom"
+            ],
+            "Dive_Out_Side": [
+              "Audio_Lady_Dive_Out_Side"
+            ],
+            "Dive_Out_Bottom": [
+              "Audio_Lady_Dive_Out_Bottom"
+            ],
+            "Dive_Out_Up": [
+              "Audio_Lady_Dive_Out_Up"
+            ]
           },
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
+          "animatorTriggerOnLanded": "",
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "actionPanelState": "Dive",
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "DiveStream": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
-            "DiveStreamIn": ["Audio_Lady_Dive_Stream_In"],
-            "DiveStreamOut": ["Audio_Lady_Dive_Stream_Out"],
+            "DiveStreamIn": [
+              "Audio_Lady_Dive_Stream_In"
+            ],
+            "DiveStreamOut": [
+              "Audio_Lady_Dive_Stream_Out"
+            ],
             "DiveStream": [],
-            "DiveStreamRoll_L": ["Audio_Lady_Dive_Stream_Roll_L"],
-            "DiveStreamRoll_R": ["Audio_Lady_Dive_Stream_Roll_R"]
+            "DiveStreamRoll_L": [
+              "Audio_Lady_Dive_Stream_Roll_L"
+            ],
+            "DiveStreamRoll_R": [
+              "Audio_Lady_Dive_Stream_Roll_R"
+            ]
           },
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseSkill"
             }
           ],
-          "actionPanelState": "Dive",
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "DiveJump": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Jump",
           "animatorStates": {
-            "Dive_Out_DashU": ["Audio_Lady_Dive_Out_DashU"],
-            "Dive_Out_DashD": ["Audio_Lady_Dive_Out_DashD"],
-            "Dive_Out_DashFBS": ["Audio_Lady_Dive_Out_DashFBS"],
-            "Dive_Out_DashFAS": ["Audio_Lady_Dive_Out_DashFAS"],
+            "Dive_Out_DashU": [
+              "Audio_Lady_Dive_Out_DashU"
+            ],
+            "Dive_Out_DashD": [
+              "Audio_Lady_Dive_Out_DashD"
+            ],
+            "Dive_Out_DashFBS": [
+              "Audio_Lady_Dive_Out_DashFBS"
+            ],
+            "Dive_Out_DashFAS": [
+              "Audio_Lady_Dive_Out_DashFAS"
+            ],
             "Dive_Out_DashFLoop": []
           },
+          "animatorTriggerOnLanded": "",
           "canDoSkill": true,
-          "resetAnimatorTriggerOnEnter": ["DoSkill", "AimEnd"],
+          "resetAnimatorTriggerOnEnter": [
+            "DoSkill",
+            "AimEnd"
+          ],
           "setAnimatorBoolean": [
             {
               "name": "&CanUseAirSkill"
             }
           ],
-          "actionPanelState": "Jump",
-          "animatorTriggerOnLanded": "",
           "sheatheOnStart": true
         },
         "BeHitDive": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
+          "actionPanelState": "Dive",
           "animatorStates": {
-            "BeHitDive": ["Audio_Lady_Dive_beHit"],
+            "BeHitDive": [
+              "Audio_Lady_Dive_beHit"
+            ],
             "DiveStruggle": []
           },
-          "MOKBIKEEHMJ": "combatDive",
-          "resetAnimatorTriggerOnEnter": ["BeHit"],
-          "resetAnimatorTriggerOnExit": ["DoSkill"],
-          "cameraType": "combatBeHit",
-          "actionPanelState": "Dive",
-          "jumpCancelEnd": 0.0,
           "animatorTriggerOnLanded": "",
+          "cameraType": "combatBeHit",
+          "jumpCancelEnd": 0.0,
+          "moveType": "combatDive",
+          "resetAnimatorTriggerOnEnter": [
+            "BeHit"
+          ],
+          "resetAnimatorTriggerOnExit": [
+            "DoSkill"
+          ],
           "sheatheOnStart": true
         },
         "MultiOverride_01": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "MultiOverrideBS_01": [],
             "MultiOverrideLoop_01": [],
@@ -1897,7 +3233,7 @@
           "animatorTriggerOnLanded": ""
         },
         "MultiOverride2": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "MultiOverrideBS_02": [],
             "MultiOverrideLoop_02": [],
@@ -1906,7 +3242,7 @@
           "animatorTriggerOnLanded": ""
         },
         "MultiOverride3": {
-          "$type": "KBOPIKLCBOA",
+          "$type": "ConfigAvatarStateIDInfo",
           "animatorStates": {
             "MultiOverrideBS_03": [],
             "MultiOverrideLoop_03": [],
@@ -1915,638 +3251,47 @@
           "animatorTriggerOnLanded": ""
         },
         "MultiOverride": {
-          "$type": "KBOPIKLCBOA",
-          "INKINKDHODO": {
+          "$type": "ConfigAvatarStateIDInfo",
+          "animatorTriggerOnLanded": "",
+          "GIELOFJPMFB": {
             "Ani_Avatar_Lady_Catalyst_Liuyun_Photo01BS": [],
             "Ani_Avatar_Lady_Catalyst_Liuyun_Photo01Loop": [],
             "Ani_Avatar_Lady_Catalyst_Liuyun_Photo01AS": [],
-            "Ani_Avatar_Lady_Catalyst_Liuyun_Photo02BS": [],
-            "Ani_Avatar_Lady_Catalyst_Liuyun_Photo02Loop": [],
-            "Ani_Avatar_Lady_Catalyst_Liuyun_Photo02AS": []
-          },
-          "animatorTriggerOnLanded": ""
+            "Ani_Avatar_Lady_Catalyst_Liuyun_Photo02BS": [
+              "PhotographPose_Photo02BS_Lady_Catalyst_Liuyun"
+            ],
+            "Ani_Avatar_Lady_Catalyst_Liuyun_Photo02Loop": [
+              "PhotographPose_Photo02Loop_Lady_Catalyst_Liuyun"
+            ],
+            "Ani_Avatar_Lady_Catalyst_Liuyun_Photo02AS": [
+              "PhotographPose_Photo02AS_Lady_Catalyst_Liuyun"
+            ]
+          }
         }
-      }
+      },
+      "AELFEKHBJCJ": ""
     },
     "skinLayer": {
-      "$type": "GBGJJIIEMBD",
+      "$type": "ConfigNormalStateLayer",
       "layerIndex": 5,
       "layerIndexName": "SkinLayer",
-      "CPAANEIJCGD": ""
+      "AELFEKHBJCJ": ""
     },
     "cloakLayer": {
-      "$type": "GBGJJIIEMBD",
+      "$type": "ConfigNormalStateLayer",
       "layerIndex": 6,
       "layerIndexName": "CloakLayer",
-      "CPAANEIJCGD": ""
+      "AELFEKHBJCJ": ""
     },
     "diveLayer": {
-      "$type": "GBGJJIIEMBD",
+      "$type": "ConfigNormalStateLayer",
       "layerIndex": 7,
       "layerIndexName": "DiveLayer",
-      "CPAANEIJCGD": ""
+      "AELFEKHBJCJ": ""
     }
   },
-  "DADEGCDMOBD": false,
-  "audio": {
-    "overrideEmitterName": "",
-    "animAudio": {
-      "onTransitionIn": [
-        {
-          "currentStateName": "Liuyun_ExtraFallingAttack_Loop",
-          "audioEvent": {
-            "text": "Play_Sfx_Char_Liuyun_Catalyst_ExtraFallingAttack_Loop_LP"
-          },
-          "otherStateNames": ["Liuyun_ExtraFallingAttack_Loop"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "SlipFaceWall",
-          "audioEvent": {
-            "text": "Play_sfx_char_slipWall"
-          }
-        },
-        {
-          "currentStateName": "SlipBackWall",
-          "audioEvent": {
-            "text": "Play_sfx_char_slipWall"
-          }
-        },
-        {
-          "currentStateName": "NormalDie",
-          "audioEvent": {
-            "text": "Play_sfx_char_land"
-          },
-          "otherStateNames": ["FallOnGround"],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "CrouchIdle",
-          "audioEvent": {
-            "text": "Play_sfx_char_foley_cloth_middle"
-          }
-        },
-        {
-          "currentStateName": "SwimDash",
-          "audioEvent": {
-            "text": "Play_sfx_char_swim_dash"
-          }
-        },
-        {
-          "currentStateName": "SwimJumpToWater",
-          "audioEvent": {
-            "text": "Stop_sfx_char_swim_dive"
-          }
-        },
-        {
-          "currentStateName": "Standby",
-          "audioEvent": {
-            "text": "Stop_sfx_char_fly"
-          }
-        },
-        {
-          "currentStateName": "DiveDash",
-          "audioEvent": {
-            "text": "Play_sfx_char_dive_dash_lp"
-          },
-          "otherStateNames": ["DiveDashBS"],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "DiveStream",
-          "audioEvent": {
-            "text": "Play_sfx_char_dive_stream_lp"
-          }
-        },
-        {
-          "currentStateName": "Dive_Out_DashFLoop",
-          "audioEvent": {
-            "text": "Play_sfx_char_dive_out_dashFLoop"
-          }
-        },
-        {
-          "currentStateName": "DiveMoveF_A",
-          "audioEvent": {
-            "text": "Play_sfx_char_dive_moveF_A"
-          }
-        },
-        {
-          "currentStateName": "DiveChannel_Loop",
-          "audioEvent": {
-            "text": "Play_vfx_Avatar_Diving_Channel_LP"
-          }
-        }
-      ],
-      "onTransitionOut": [
-        {
-          "currentStateName": "Attack01",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
-          },
-          "otherStateNames": ["Attack02"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "Attack02",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
-          },
-          "otherStateNames": ["Attack03"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "Attack03",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
-          },
-          "otherStateNames": ["Attack04"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "Attack04",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_Attack"
-          }
-        },
-        {
-          "currentStateName": "ExtraAttack",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_ExtraAttack"
-          },
-          "otherStateNames": ["ExtraAttack_AS"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "ExtraAttack_AS",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_ExtraAttack_AS"
-          }
-        },
-        {
-          "currentStateName": "Liuyun_ExtraFallingAttack_Loop",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_ExtraFallingAttack_Loop_LP"
-          },
-          "otherStateNames": ["Liuyun_ExtraFallingAttack_Loop"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "StandbyShow_01",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_StandbyShow_01"
-          }
-        },
-        {
-          "currentStateName": "StandbyShow_02",
-          "audioEvent": {
-            "text": "Stop_Sfx_Char_Liuyun_Catalyst_StandbyShow_02"
-          }
-        },
-        {
-          "currentStateName": "StandbyPutaway",
-          "audioEvent": {
-            "text": "Stop_sfx_weapon_1HSword_lady_putAwayStandby"
-          }
-        },
-        {
-          "currentStateName": "WalkPutaway",
-          "audioEvent": {
-            "text": "Stop_sfx_weapon_1HSword_lady_putAwayStandby"
-          }
-        },
-        {
-          "currentStateName": "RunPutaway",
-          "audioEvent": {
-            "text": "Stop_sfx_weapon_1HSword_lady_putAwayStandby"
-          }
-        },
-        {
-          "currentStateName": "SwimJumpDrop",
-          "audioEvent": {
-            "text": "Stop_sfx_char_swim_drop"
-          }
-        },
-        {
-          "currentStateName": "SwimJump",
-          "audioEvent": {
-            "text": "Stop_sfx_char_swim_drop"
-          },
-          "otherStateNames": ["SwimJumpDrop"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "Fly",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "FlyStart",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "DropDownLit",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "DropDown",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "WalkDropDownLit",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "Jump",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "JumpForWalk",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "JumpForRun",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "JumpForSprint",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "JumpWeapon",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "JumpForWalkWeapon",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "JumpForRunWeapon",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "DropDownWeapon",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "DropDownLitWeapon",
-          "audioEvent": {
-            "text": "Play_sfx_char_land_climb"
-          },
-          "otherStateNames": [
-            "ClimbIdle",
-            "ClimbMove0",
-            "ClimbMove1",
-            "ClimbJump"
-          ],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "SwimMove",
-          "audioEvent": {
-            "text": "Stop_sfx_char_swim"
-          }
-        },
-        {
-          "currentStateName": "SlipFaceWall",
-          "audioEvent": {
-            "text": "Stop_sfx_char_slipWall"
-          }
-        },
-        {
-          "currentStateName": "SlipFaceWall",
-          "audioEvent": {
-            "text": "Stop_sfx_char_drop"
-          }
-        },
-        {
-          "currentStateName": "SlipBackWall",
-          "audioEvent": {
-            "text": "Stop_sfx_char_drop"
-          }
-        },
-        {
-          "currentStateName": "SlipBackWall",
-          "audioEvent": {
-            "text": "Stop_sfx_char_slipWall"
-          }
-        },
-        {
-          "currentStateName": "Fly",
-          "audioEvent": {
-            "text": "Stop_sfx_char_fly"
-          }
-        },
-        {
-          "currentStateName": "DiveDash",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_dash_lp"
-          },
-          "otherStateNames": ["DiveDashB", "DiveTurn", "DiveTurn2"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "DiveStream",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_stream_lp"
-          },
-          "otherStateNames": ["DiveStreamRoll_L", "DiveStreamRoll_R"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "DiveMoveAS",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_move_AS"
-          }
-        },
-        {
-          "currentStateName": "Dive_Out_DashFLoop",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_out_dashFLoop"
-          }
-        },
-        {
-          "currentStateName": "DiveIdle",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_dash_lp"
-          }
-        },
-        {
-          "currentStateName": "Dive_Out_Up",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_moveF_A"
-          }
-        },
-        {
-          "currentStateName": "DiveChannel_Loop",
-          "audioEvent": {
-            "text": "Stop_vfx_Avatar_Diving_Channel_LP"
-          }
-        },
-        {
-          "currentStateName": "DiveMoveU_A",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_moveU_A"
-          }
-        },
-        {
-          "currentStateName": "DiveMoveF_A",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_moveF_A"
-          },
-          "otherStateNames": ["DiveMoveF_B"],
-          "usage": "Except"
-        }
-      ],
-      "recurrentSpeeches": {
-        "Standby": {
-          "start": {
-            "upper": 28.0,
-            "lower": 23.0
-          },
-          "interval": {
-            "upper": 40.0,
-            "lower": 34.0
-          },
-          "eventName": {
-            "text": "Play_vo_char_explore_idle"
-          }
-        },
-        "Walk": {
-          "start": {
-            "upper": 16.0,
-            "lower": 13.0
-          },
-          "interval": {
-            "upper": 14.0,
-            "lower": 10.0
-          },
-          "eventName": {
-            "text": ""
-          }
-        },
-        "Run": {
-          "start": {
-            "upper": 13.0,
-            "lower": 9.0
-          },
-          "interval": {
-            "upper": 11.0,
-            "lower": 8.0
-          },
-          "eventName": {
-            "text": ""
-          }
-        },
-        "Sprint": {
-          "start": {
-            "upper": 12.0,
-            "lower": 7.0
-          },
-          "interval": {
-            "upper": 9.0,
-            "lower": 6.0
-          },
-          "eventName": {
-            "text": ""
-          }
-        }
-      }
-    },
-    "moveStateAudio": {
-      "onStateBegin": [
-        {
-          "currentStateName": "Fly",
-          "audioEvent": {
-            "text": "Play_sfx_char_fly"
-          }
-        },
-        {
-          "currentStateName": "Air",
-          "audioEvent": {
-            "text": "Play_sfx_char_drop"
-          },
-          "otherStateNames": ["Fly"],
-          "usage": "InSet"
-        },
-        {
-          "currentStateName": "CombatDive",
-          "audioEvent": {
-            "text": "Play_sfx_char_dive_move_swim_idle"
-          },
-          "otherStateNames": ["Dive"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "Dive",
-          "audioEvent": {
-            "text": "Play_sfx_char_dive_move_swim_idle"
-          },
-          "otherStateNames": ["CombatDive"],
-          "usage": "Except"
-        }
-      ],
-      "onStateEnd": [
-        {
-          "currentStateName": "Fly",
-          "audioEvent": {
-            "text": "Stop_sfx_char_fly"
-          }
-        },
-        {
-          "currentStateName": "Air",
-          "audioEvent": {
-            "text": "Stop_sfx_char_drop"
-          }
-        },
-        {
-          "currentStateName": "Dive",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_move_swim_idle"
-          },
-          "otherStateNames": ["CombatDive"],
-          "usage": "Except"
-        },
-        {
-          "currentStateName": "CombatDive",
-          "audioEvent": {
-            "text": "Stop_sfx_char_dive_move_swim_idle"
-          },
-          "otherStateNames": ["Dive"],
-          "usage": "Except"
-        }
-      ]
-    },
-    "voiceSwitch": {
-      "text": "Switch_Xianyun"
-    },
-    "bodyTypeSwitch": {
-      "text": "Switch_Lady"
-    },
-    "listenerLiftup": 1.5,
-    "surfaceProberLiftup": 1.5
-  },
-  "ONIAJBGGJHD": "AvatarLady",
-  "perform": {
-    "standby": {
-      "minTime": 10.0,
-      "maxTime": 20.0,
-      "performIDs": [201, 202, 200, 200]
-    }
-  }
+  "PJHGPOIFFNE": false,
+  "FKJGIFMBPME": true,
+  "EKOIGEJIPBI": "",
+  "DCLMMNIPLAA": "AvatarLady"
 }
